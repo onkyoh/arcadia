@@ -1,0 +1,48 @@
+---
+title: "Thank You | Arcadia Micro Structures"
+description: "Thanks for your inquiry. The Arcadia Micro Structures team will be in touch soon."
+permalink: "/thank-you/"
+eleventyExcludeFromCollections: true
+hideCta: true
+---
+
+{% extends "layouts/base.html" %} {% block head %}
+<meta name="robots" content="noindex, nofollow" />
+<style>
+  #intro .cs-picture,
+  #intro .cs-title,
+  #intro .cs-text,
+  #intro .cs-button-solid { opacity: 0; }
+</style>
+
+<link rel="stylesheet" href="/assets/css/use-case.css" />
+<script defer src="/assets/js/animations/use-case.js"></script>
+<link rel="preload" as="image" href="{% getUrl "/assets/images/arcadia19.jpg" | resize({ width: 576, height: 640 }) | webp %}" />
+
+{% endblock %} {% block body %}
+
+<!-- ============================================ -->
+<!--                  Thank You                   -->
+<!-- ============================================ -->
+
+<section id="intro">
+	<div class="cs-container">
+		<div class="cs-content">
+			<h1 class="cs-title">Thank You — We've Received Your Inquiry</h1>
+			<p class="cs-text">We'll review your property details and be in touch soon to talk through what's possible for your space.</p>
+			<p class="cs-text">In the meantime, browse the gallery to see the styles and finishes available.</p>
+			<a href="/gallery/" class="cs-button-solid">Explore the Gallery</a>
+		</div>
+		<picture class="cs-picture">
+			<!--Mobile Image-->
+			<source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/arcadia19.jpg" | resize({ width: 576, height: 640 }) | webp %}" type="image/webp">
+			<!--Tablet Image-->
+			<source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/arcadia19.jpg" | resize({ width: 1230, height: 1228 }) | webp %}" type="image/webp">
+			<!--Desktop Image-->
+			<source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/arcadia19.jpg" | resize({ width: 2386, height: 1360 }) | webp %}" type="image/webp">
+			<img src="{% getUrl "/assets/images/arcadia19.jpg" | resize({ width: 2386, height: 1360 }) | jpeg %}" alt="Arcadia Micro Structures luxury retreat unit concept" width="1193" height="680" fetchpriority="high" decoding="async">
+		</picture>
+	</div>
+</section>
+
+{% endblock %}

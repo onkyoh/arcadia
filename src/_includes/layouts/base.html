@@ -49,7 +49,7 @@
         <main id="main">
             {% block body %}{% endblock %}
         </main>
-        {% include "sections/cta.html" %}
+        {% if not hideCta %}{% include "sections/cta.html" %}{% endif %}
         {% include "sections/footer.html" %}
 
     </body>
