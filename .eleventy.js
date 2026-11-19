@@ -78,6 +78,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("./src/assets"); // Static assets
   eleventyConfig.addPassthroughCopy("./src/_redirects"); // Redirect rules
   eleventyConfig.addPassthroughCopy("./src/llms.txt"); // LLM site summary
+  eleventyConfig.addPassthroughCopy("./src/20120fwt4rk1istet3ax36q2pouwdo.html"); // Meta domain verification file (must stay at the exact .html URL)
+  eleventyConfig.ignores.add("./src/20120fwt4rk1istet3ax36q2pouwdo.html"); // ...and not also be rendered as a template page
 
   // ═════════════════════════════════════════════════════════════════════════
   // FILTERS
