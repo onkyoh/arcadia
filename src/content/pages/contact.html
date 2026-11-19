@@ -20,6 +20,7 @@ permalink: "/contact/"
 
 <link rel="stylesheet" href="/assets/css/{{ page.fileSlug }}.css" />
 <script defer src="/assets/js/animations/contact.js"></script>
+<script defer src="/assets/js/meta-form.js"></script>
 
 <!-- Any page-specific tags that belong in the <head> -->
 
@@ -47,6 +48,9 @@ permalink: "/contact/"
 			<!--Form-->
 			<form class="cs-form" id="cs-form-717" name="Contact Form" method="post" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
 				<input type="hidden" name="form-name" value="Contact Form" />
+				<input type="hidden" name="event_id" value="" />
+				<input type="hidden" name="fbp" value="" />
+				<input type="hidden" name="fbc" value="" />
 				<p style="display: none">
 					<label>
 						Don't fill this out:
@@ -95,6 +99,7 @@ permalink: "/contact/"
 				</fieldset>
 
 				<button class="cs-button-solid cs-submit" type="submit">Send Inquiry</button>
+				<p class="cs-consent">By submitting, you agree to our <a href="/privacy-policy/">Privacy Policy</a>.</p>
 			</form>
 		</div>
 	</div>

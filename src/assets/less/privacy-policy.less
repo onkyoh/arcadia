@@ -1,0 +1,66 @@
+/*-- -------------------------- -->
+<---       Privacy Policy       -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+	#privacy-2100 {
+		padding: var(--innerSectionPadding);
+		position: relative;
+
+		.cs-container {
+			width: 100%;
+			max-width: (800/16rem);
+			margin: auto;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: (16/16rem);
+		}
+
+		.cs-title {
+			/* 31px - 49px */
+			font-size: clamp(1.9375rem, 5vw, 3.0625rem);
+			margin: 0;
+		}
+
+		.cs-updated {
+			font-size: (14/16rem);
+			margin: 0 0 (16/16rem);
+			opacity: 0.7;
+		}
+
+		.cs-subtitle {
+			/* 20px - 25px */
+			font-size: clamp(1.25rem, 2.5vw, 1.5625rem);
+			line-height: 1.2em;
+			margin: (24/16rem) 0 0;
+		}
+
+		.cs-text {
+			max-width: 100%;
+		}
+
+		.cs-list {
+			margin: 0;
+			padding-left: (24/16rem);
+			display: flex;
+			flex-direction: column;
+			gap: (8/16rem);
+		}
+
+		a {
+			font-size: inherit;
+			color: var(--primary);
+			text-decoration: underline;
+
+			&:hover {
+				text-decoration: none;
+			}
+		}
+
+		strong {
+			font-weight: 600;
+		}
+	}
+}

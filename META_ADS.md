@@ -5,7 +5,8 @@ What has to be in place before running Meta (Facebook/Instagram) ads, so leads a
 **Current state (Nov 2026)**
 - The contact form posts to Netlify Forms, and Netlify sends the visitor to `/thank-you/` once it accepts the submission.
 - Umami counts leads as **unique visitors to `/thank-you/`**. Use visitors, not views, so refreshes don't inflate the count. Netlify's Forms dashboard is the exact count to check against.
-- Not done yet: Meta Pixel, Conversions API, domain verification, privacy policy.
+- Built (Nov 18, 2026): Meta Pixel in `base.html` (production only), `Lead` event on `/thank-you/`, Conversions API function `netlify/functions/submission-created.js`, `/privacy-policy/` page and form consent line.
+- Still to do: domain verification, Netlify env vars, test events, Quebec consent decision.
 
 ---
 
@@ -32,18 +33,18 @@ This proves the client owns the domain and lets them control which events and li
 
 The site has no privacy policy right now. Meta's Business Tools Terms require one when using the Pixel or the Conversions API. Canadian privacy law (PIPEDA) also requires telling people what the form collects and how it is used.
 
-- [ ] Add a `/privacy-policy/` page and link it in the footer. It should cover:
+- [x] Add a `/privacy-policy/` page and link it in the footer. It should cover:
   - what the contact form collects (name, email, phone, city, property type, interests)
   - that Umami (cookieless) analytics is used
   - that Meta Pixel and Conversions API are used for advertising and measurement, including that contact details are hashed and shared with Meta to measure ad performance
   - how to contact the business and how to request deletion
-- [ ] Add a line under the form's submit button: *"By submitting, you agree to our [Privacy Policy](/privacy-policy/)."*
+- [x] Add a line under the form's submit button: *"By submitting, you agree to our [Privacy Policy](/privacy-policy/)."*
 - [ ] **If ads will target Quebec**, Law 25 requires opt-in consent before tracking that profiles people. That would mean a cookie consent banner that blocks the Pixel until the visitor accepts. Confirm the target geography with the client.
 
 ## 4. Meta Pixel (browser side, developer)
 
-- [ ] Add the Pixel base code to `src/_includes/layouts/base.html`. Load it **only in production** (`{% if client.isProduction %}`) so local dev doesn't send test traffic to Meta. It fires `PageView` on every page.
-- [ ] On `/thank-you/`, fire `fbq('track', 'Lead', {}, { eventID })`. The `eventID` must be the same ID sent by the Conversions API (step 5) so Meta can match the two and count the lead once.
+- [x] Add the Pixel base code to `src/_includes/layouts/base.html`. Load it **only in production** (`{% if client.isProduction %}`) so local dev doesn't send test traffic to Meta. It fires `PageView` on every page.
+- [x] On `/thank-you/`, fire `fbq('track', 'Lead', {}, { eventID })`. The `eventID` must be the same ID sent by the Conversions API (step 5) so Meta can match the two and count the lead once.
 - [ ] Leave "first-party cookies" enabled in the dataset settings. Meta then stores the ad-click ID (`fbclid`) in a `_fbc` cookie, which the Conversions API passes back to Meta.
 
 Don't add extra standard events such as `Contact` or `ViewContent` for now. Meta can build retargeting audiences from URL visits alone (for example, people who visited `/contact/` but not `/thank-you/`).
@@ -57,12 +58,12 @@ This is what makes tracking reliable. Ad blockers and iPhone privacy settings st
 - That function sends a `Lead` event to the Meta Conversions API.
 
 **Work items:**
-- [ ] Add hidden fields to the contact form: `event_id`, `fbp`, and `fbc`.
-- [ ] On submit, a small script does three things:
+- [x] Add hidden fields to the contact form: `event_id`, `fbp`, and `fbc`.
+- [x] On submit, a small script does three things:
   - generates `event_id` (for example, `crypto.randomUUID()`)
   - copies the `_fbp` and `_fbc` cookie values into the hidden fields
   - passes `event_id` to the thank-you page, either by setting the form `action` to `/thank-you/?eid=…` or by saving it in `sessionStorage`
-- [ ] Create `netlify/functions/submission-created.js`. It sends:
+- [x] Create `netlify/functions/submission-created.js`. It sends:
 
   | Meta field | Source | Notes |
   |---|---|---|
