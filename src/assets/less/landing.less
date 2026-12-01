@@ -1,0 +1,543 @@
+/*-- -------------------------- -->
+<---    Meta Ads Landing Page   -->
+<--- -------------------------- -*/
+
+// /guest-rental-suites/ is built from the site's own sections, so use-case.less, local.less and
+// root.less do most of the work. This file holds what they don't have, and gives each picture a box
+// that suits its source. Most ad renders are 4:5 portraits, and the income photos are about 3:2.
+
+/*-- -------------------------- -->
+<---     Navigation (no menu)   -->
+<--- -------------------------- -*/
+
+/* Mobile */
+@media only screen and (min-width: 0rem) {
+	#cs-navigation.cs-landing {
+		.cs-container {
+			/* the menu toggle normally sets this height */
+			min-height: (56/16rem);
+		}
+	}
+}
+
+/* Desktop */
+@media only screen and (min-width: 64rem) {
+	#cs-navigation.cs-landing {
+		.cs-container {
+			display: grid;
+			grid-template-columns: 1fr auto 1fr;
+		}
+
+		.cs-logo {
+			grid-column: 2;
+		}
+
+		.cs-button-solid {
+			grid-column: 3;
+			justify-self: end;
+		}
+	}
+}
+
+/*-- -------------------------- -->
+<---           Intro            -->
+<--- -------------------------- -*/
+
+/* Mobile */
+@media only screen and (min-width: 0rem) {
+	#intro {
+		padding-bottom: 0;
+
+		.cs-container {
+			gap: (24/16rem);
+		}
+
+		.cs-title {
+			margin-bottom: (16/16rem);
+
+			span {
+				display: block;
+			}
+		}
+
+		.cs-text:last-of-type {
+			margin-bottom: (24/16rem);
+		}
+
+		.cs-picture {
+			height: auto;
+			aspect-ratio: ~"10/9";
+
+			img {
+				object-position: 50% 54%;
+			}
+		}
+	}
+}
+
+/* Short phone screens, e.g. inside the Instagram and Facebook apps */
+@media only screen and (max-width: 47.9375rem) and (max-height: 50rem) {
+	#intro {
+		padding-top: (92/16rem);
+
+		.cs-container {
+			gap: (12/16rem);
+		}
+
+		.cs-picture {
+			aspect-ratio: ~"13/10";
+		}
+
+		.cs-title {
+			font-size: 8vw;
+			margin-bottom: (12/16rem);
+		}
+
+		.cs-heading {
+			font-size: (14/16rem);
+		}
+
+		.cs-text,
+		.cs-text:last-of-type {
+			font-size: (15/16rem);
+			line-height: 1.4em;
+			margin-bottom: (16/16rem);
+		}
+	}
+}
+
+/* Tablet */
+@media only screen and (min-width: 48rem) {
+	#intro {
+		.cs-container {
+			align-items: flex-end;
+		}
+
+		.cs-picture {
+			aspect-ratio: ~"4/5";
+		}
+	}
+}
+
+/* Desktop */
+@media only screen and (min-width: 64rem) {
+	#intro {
+		.cs-content {
+			grid-column: span 5;
+		}
+
+		.cs-picture {
+			grid-column: span 7;
+			aspect-ratio: ~"8/7";
+			min-height: (420/16rem);
+			max-height: ~"calc(100svh - 13rem)";
+		}
+	}
+}
+
+/*-- -------------------------- -->
+<---    Guest + Rental Suite    -->
+<--- -------------------------- -*/
+
+/* Mobile */
+@media only screen and (min-width: 0rem) {
+	.cs-suite {
+		padding: var(--sectionPadding);
+		padding-top: 0;
+
+		.cs-container {
+			width: 100%;
+			margin: auto;
+			display: flex;
+			flex-direction: column;
+			gap: (32/16rem);
+			position: relative;
+			z-index: 1;
+		}
+
+		.cs-content {
+			text-align: start;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.cs-title {
+			margin-bottom: (24/16rem);
+		}
+
+		.cs-text {
+			margin-bottom: (32/16rem);
+		}
+
+		.cs-picture {
+			width: 100%;
+			display: block;
+			order: -1;
+			position: relative;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				position: absolute;
+				top: 0;
+				left: 0;
+			}
+		}
+	}
+
+	#suite-guest {
+		padding-top: clamp(3.75rem, 7.82vw, 6.25rem);
+	}
+
+	#suite-guest .cs-picture,
+	#typical .cs-picture {
+		height: auto;
+		aspect-ratio: ~"1/1";
+
+		img {
+			object-position: 50% 60%;
+		}
+	}
+
+	#suite-rental .cs-picture {
+		aspect-ratio: ~"4/3";
+	}
+}
+
+/* Tablet */
+@media only screen and (min-width: 48rem) {
+	.cs-suite {
+		.cs-container {
+			display: grid;
+			align-items: flex-end;
+			grid-template-columns: repeat(12, 1fr);
+			column-gap: var(--columnGap);
+		}
+
+		.cs-content,
+		.cs-picture {
+			grid-column: span 6;
+		}
+
+		.cs-picture {
+			order: 0;
+		}
+
+		&.cs-reverse .cs-picture {
+			order: -1;
+		}
+	}
+}
+
+/* Large Desktop */
+@media only screen and (min-width: 81.25rem) {
+	.cs-suite {
+		.cs-content {
+			grid-column: span 4;
+		}
+
+		.cs-picture {
+			grid-column: span 8;
+		}
+	}
+
+	#suite-guest .cs-picture,
+	#typical .cs-picture {
+		aspect-ratio: ~"5/4";
+	}
+}
+
+/*-- -------------------------- -->
+<---      Gallery (a grid)      -->
+<--- -------------------------- -*/
+
+/* Mobile */
+@media only screen and (min-width: 0rem) {
+	#land-gallery {
+		padding: var(--sectionPadding);
+		padding-top: 0;
+
+		.cs-container {
+			width: 100%;
+			margin: auto;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: (24/16rem);
+		}
+
+		.cs-title {
+			margin: 0;
+		}
+
+		.cs-card-group {
+			list-style: none;
+			width: 100%;
+			margin: 0;
+			padding: 0;
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: var(--columnGap);
+		}
+
+		.cs-item:first-of-type {
+			grid-column: span 2;
+		}
+
+		.cs-picture {
+			width: 100%;
+			aspect-ratio: ~"4/5";
+			background-color: #1a1a1a;
+			display: block;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				display: block;
+			}
+		}
+	}
+}
+
+/* Tablet */
+@media only screen and (min-width: 48rem) {
+	#land-gallery {
+		.cs-container {
+			align-items: center;
+		}
+
+		.cs-content {
+			text-align: center;
+		}
+
+		.cs-card-group {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.cs-item:first-of-type {
+			grid-column: span 1;
+		}
+	}
+}
+
+/*-- -------------------------- -->
+<---          Process           -->
+<--- -------------------------- -*/
+
+/* Mobile */
+@media only screen and (min-width: 0rem) {
+	#how-it-works {
+		padding: var(--sectionPadding);
+		padding-top: 0;
+
+		.cs-container {
+			width: 100%;
+			margin: auto;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: (32/16rem);
+		}
+
+		.cs-title {
+			margin: 0;
+		}
+
+		.cs-picture {
+			width: 100%;
+			aspect-ratio: ~"4/3";
+			display: block;
+			position: relative;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				object-position: 50% 70%;
+				position: absolute;
+				top: 0;
+				left: 0;
+			}
+		}
+
+		.cs-ul {
+			list-style: none;
+			width: 100%;
+			padding: 0;
+			counter-reset: step;
+			display: grid;
+			gap: (28/16rem) var(--columnGap);
+		}
+
+		.cs-li {
+			padding-top: (20/16rem);
+			border-top: 1px solid #414141;
+			counter-increment: step;
+
+			&:before {
+				content: "0" counter(step);
+				color: var(--primary);
+				margin-bottom: (8/16rem);
+				display: block;
+			}
+		}
+
+		.cs-h3 {
+			font-size: clamp(1.25rem, 1.8vw, 1.5625rem);
+			line-height: 1.2em;
+			margin-bottom: (8/16rem);
+		}
+
+		.cs-item-text {
+			max-width: 34rem;
+		}
+	}
+}
+
+/* Tablet */
+@media only screen and (min-width: 48rem) {
+	#how-it-works {
+		.cs-picture {
+			aspect-ratio: ~"16/9";
+		}
+
+		.cs-ul {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+}
+
+/* Desktop */
+@media only screen and (min-width: 64rem) {
+	#how-it-works {
+		.cs-picture {
+			aspect-ratio: ~"2/1";
+		}
+
+		.cs-ul {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+}
+
+/*-- -------------------------- -->
+<---            FAQ             -->
+<--- -------------------------- -*/
+
+// The homepage lays text over the second picture. Here it sits below, so the suite stays visible.
+
+/* Mobile */
+@media only screen and (min-width: 0rem) {
+	#faq-2294 {
+		.cs-faq-picture {
+			height: auto;
+			aspect-ratio: ~"4/5";
+		}
+
+		.cs-picture-group {
+			max-height: none;
+			min-height: 0;
+			padding: 0;
+			display: grid;
+			align-content: start;
+			gap: (24/16rem) var(--columnGap);
+
+			&::before {
+				display: none;
+			}
+		}
+
+		.cs-picture {
+			height: auto;
+			aspect-ratio: ~"4/5";
+			position: relative;
+		}
+	}
+}
+
+/* Tablet */
+@media only screen and (min-width: 48rem) {
+	#faq-2294 {
+		.cs-faq-group {
+			grid-template-columns: 5fr 6fr;
+		}
+
+		.cs-faq-picture {
+			align-self: start;
+		}
+
+		.cs-faq {
+			justify-content: flex-start;
+		}
+
+		.cs-picture-group {
+			grid-template-columns: 5fr 6fr;
+			align-items: end;
+		}
+	}
+}
+
+/* Large Desktop */
+@media only screen and (min-width: 81.25rem) {
+	#faq-2294 .cs-picture-group {
+		grid-template-columns: 1fr;
+	}
+}
+
+/*-- -------------------------- -->
+<---       Call To Action       -->
+<--- -------------------------- -*/
+
+/* Mobile */
+@media only screen and (min-width: 0rem) {
+	#cta-2353 {
+		.cs-title {
+			max-width: 12ch;
+		}
+
+		.cs-text {
+			margin-bottom: (32/16rem);
+		}
+
+		.cs-note {
+			font-size: (14/16rem);
+			margin-top: (16/16rem);
+		}
+
+		.cs-picture {
+			height: auto;
+			aspect-ratio: ~"1/1";
+			order: -1;
+
+			img {
+				object-position: 50% 48%;
+			}
+		}
+	}
+}
+
+/* Tablet */
+@media only screen and (min-width: 48rem) {
+	#cta-2353 {
+		padding-bottom: 0;
+
+		.cs-container {
+			align-items: center;
+		}
+
+		.cs-picture {
+			align-self: center;
+			order: 0;
+		}
+	}
+}
+
+/* Desktop */
+@media only screen and (min-width: 64rem) {
+	#cta-2353 .cs-picture {
+		aspect-ratio: ~"8/7";
+	}
+}

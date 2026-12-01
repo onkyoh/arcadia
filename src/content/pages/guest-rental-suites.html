@@ -1,0 +1,323 @@
+---
+title: "Guest & Rental Suites for Cottage and Rural Properties | Arcadia Micro Structures"
+description: "Arcadia Micro Structures designs and builds premium guest suites and rental suites on cottage and rural properties across Ontario. Inquire today for a free concept conversation."
+permalink: "/guest-rental-suites/"
+image: "https://arcadiamicrostructures.com/assets/images/suite-open-land.jpg"
+eleventyExcludeFromCollections: true
+hideCta: true
+landing: true
+---
+
+{#- Meta ads landing page for the "Cottage and rural landowners" ad set (V1, S3 guest suite / V3, S5 rental suite).
+    Not linked from the site and not indexed. Built from the site's own sections (use-case, local and root stylesheets).
+    Every button goes to /contact/, so the funnel is three page views: here, /contact/, /thank-you/.
+    Most of the ad renders are 4:5 portraits. Give them square-ish boxes; wide ones crop the building. -#}
+
+{% extends "layouts/base.html" %} {% block head %}
+<meta name="robots" content="noindex, nofollow" />
+<style>
+	@media (prefers-reduced-motion: no-preference) {
+		#intro .cs-heading,
+		#intro .cs-title,
+		#intro .cs-text,
+		#intro .cs-button-solid { opacity: 0; }
+	}
+</style>
+<noscript><style>#intro .cs-heading, #intro .cs-title, #intro .cs-text, #intro .cs-button-solid { opacity: 1 !important; }</style></noscript>
+<link rel="preload" as="image" media="(max-width: 600px)" href="{% getUrl "/assets/images/suite-open-land.jpg" | resize({ width: 800, height: 1000 }) | webp({ quality: 74 }) %}" />
+<link rel="preload" as="image" media="(min-width: 601px)" href="{% getUrl "/assets/images/suite-open-land.jpg" | resize({ width: 1440, height: 1800 }) | webp({ quality: 74 }) %}" />
+<link rel="stylesheet" href="/assets/css/use-case.css" />
+<link rel="stylesheet" href="/assets/css/local.css" />
+<link rel="stylesheet" href="/assets/css/landing.css" />
+<script defer src="/assets/js/animations/landing.js"></script>
+{% endblock %} {% block body %}
+
+<!-- ============================================ -->
+<!--                   Intro                    -->
+<!-- ============================================ -->
+
+<section id="intro">
+	<div class="cs-container">
+		<div class="cs-content">
+			<span class="cs-heading">For Cottage &amp; Rural Properties</span>
+			<h1 class="cs-title"><span>A Guest Suite Today</span> <span>A Rental Suite Tomorrow</span></h1>
+			<p class="cs-text">Arcadia Micro Structures builds premium suites across Ontario, for family and friends, or for rent where local approvals allow.</p>
+			<a href="/contact/" class="cs-button-solid" data-cta="hero">Inquire Today</a>
+		</div>
+		<picture class="cs-picture">
+			<!--Mobile Image-->
+			<source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/suite-open-land.jpg" | resize({ width: 800, height: 1000 }) | webp({ quality: 74 }) %}" type="image/webp">
+			<!--Tablet and Desktop Image-->
+			<source media="(min-width: 601px)" srcset="{% getUrl "/assets/images/suite-open-land.jpg" | resize({ width: 1440, height: 1800 }) | webp({ quality: 74 }) %}" type="image/webp">
+			<img src="{% getUrl "/assets/images/suite-open-land.jpg" | resize({ width: 1440, height: 1800 }) | jpeg %}" alt="White board-and-batten Arcadia Micro Structures guest house with timber posts and a stone patio at sunset" width="720" height="900" fetchpriority="high" decoding="async">
+		</picture>
+	</div>
+</section>
+
+<!-- ============================================ -->
+<!--                Guest Suite                 -->
+<!-- ============================================ -->
+
+<section id="suite-guest" class="cs-suite cs-reverse">
+	<div class="cs-container">
+		<div class="cs-content">
+			<h2 class="cs-title">Your Guests Deserve Their Own Place</h2>
+			<p class="cs-text">Give family and friends a private suite, steps from the cottage or the main house. Room for everyone, without renovating the house.</p>
+			<a href="/contact/" class="cs-button-solid" data-cta="guest suite" data-interest="Guest House">Inquire Today</a>
+		</div>
+		<picture class="cs-picture">
+			<!--Mobile Image-->
+			<source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/suite-guest-bedroom.jpg" | resize({ width: 800, height: 1000 }) | webp({ quality: 74 }) %}" type="image/webp">
+			<!--Tablet and Desktop Image-->
+			<source media="(min-width: 601px)" srcset="{% getUrl "/assets/images/suite-guest-bedroom.jpg" | resize({ width: 1440, height: 1800 }) | webp({ quality: 74 }) %}" type="image/webp">
+			<img src="{% getUrl "/assets/images/suite-guest-bedroom.jpg" | resize({ width: 1440, height: 1800 }) | jpeg %}" alt="Pine-panelled Arcadia Micro Structures guest suite with plaid throws and a coffee bar" width="720" height="900" loading="lazy" decoding="async">
+		</picture>
+	</div>
+</section>
+
+<!-- ============================================ -->
+<!--                Rental Suite                -->
+<!-- ============================================ -->
+
+<section id="suite-rental" class="cs-suite">
+	<div class="cs-container">
+		<div class="cs-content">
+			<h2 class="cs-title">Let Your Property Make You Income</h2>
+			<p class="cs-text">Use it when you want. Rent it when you don’t. A rental suite gives your land a second purpose, where your property and local approvals allow.</p>
+			<a href="/contact/" class="cs-button-solid" data-cta="rental suite" data-interest="Airbnb / Income Suite">Inquire Today</a>
+		</div>
+		<picture class="cs-picture">
+			<!--Mobile Image-->
+			<source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/income2.jpg" | resize({ width: 800, height: 547 }) | webp({ quality: 74 }) %}" type="image/webp">
+			<!--Tablet and Desktop Image-->
+			<source media="(min-width: 601px)" srcset="{% getUrl "/assets/images/income2.jpg" | resize({ width: 2000, height: 1368 }) | webp({ quality: 74 }) %}" type="image/webp">
+			<img src="{% getUrl "/assets/images/income2.jpg" | resize({ width: 2000, height: 1368 }) | jpeg %}" alt="A guest arriving at a warmly lit Arcadia Micro Structures rental suite in the woods at dusk" width="1000" height="684" loading="lazy" decoding="async">
+		</picture>
+	</div>
+</section>
+
+<!-- ============================================ -->
+<!--                  Gallery                   -->
+<!-- ============================================ -->
+
+<section id="land-gallery">
+	<div class="cs-container">
+		<div class="cs-content">
+			<h2 class="cs-title">Picture One On Your Land</h2>
+		</div>
+		<ul class="cs-card-group">
+			<li class="cs-item">
+				<picture class="cs-picture">
+					<!--Mobile Image-->
+					<source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/suite-lakeside.jpg" | resize({ width: 800, height: 1000 }) | webp({ quality: 74 }) %}" type="image/webp">
+					<!--Tablet and Desktop Image-->
+					<source media="(min-width: 601px)" srcset="{% getUrl "/assets/images/suite-lakeside.jpg" | resize({ width: 1000, height: 1250 }) | webp({ quality: 74 }) %}" type="image/webp">
+					<img src="{% getUrl "/assets/images/suite-lakeside.jpg" | resize({ width: 1000, height: 1250 }) | jpeg %}" alt="Dark Arcadia Micro Structures suite with a cedar-shake gable beside a lake, with a dock and Muskoka chairs" width="500" height="625" loading="lazy" decoding="async">
+				</picture>
+			</li>
+			<li class="cs-item">
+				<picture class="cs-picture">
+					<!--Mobile Image-->
+					<source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/suite-autumn.jpg" | resize({ width: 800, height: 1000 }) | webp({ quality: 74 }) %}" type="image/webp">
+					<!--Tablet and Desktop Image-->
+					<source media="(min-width: 601px)" srcset="{% getUrl "/assets/images/suite-autumn.jpg" | resize({ width: 1080, height: 1350 }) | webp({ quality: 74 }) %}" type="image/webp">
+					<img src="{% getUrl "/assets/images/suite-autumn.jpg" | resize({ width: 1080, height: 1350 }) | jpeg %}" alt="Glass-fronted Arcadia Micro Structures suite among pines and red maples in autumn" width="540" height="675" loading="lazy" decoding="async">
+				</picture>
+			</li>
+			<li class="cs-item">
+				<picture class="cs-picture">
+					<!--Mobile Image-->
+					<source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/suite-two-storey.jpg" | resize({ width: 800, height: 1000 }) | webp({ quality: 74 }) %}" type="image/webp">
+					<!--Tablet and Desktop Image-->
+					<source media="(min-width: 601px)" srcset="{% getUrl "/assets/images/suite-two-storey.jpg" | resize({ width: 1000, height: 1250 }) | webp({ quality: 74 }) %}" type="image/webp">
+					<img src="{% getUrl "/assets/images/suite-two-storey.jpg" | resize({ width: 1000, height: 1250 }) | jpeg %}" alt="Navy two-storey Arcadia Micro Structures suite with a glass-railed balcony at dusk" width="500" height="625" loading="lazy" decoding="async">
+				</picture>
+			</li>
+		</ul>
+		<a href="/contact/" class="cs-button-solid" data-cta="gallery">Inquire Today</a>
+	</div>
+</section>
+
+<!-- ============================================ -->
+<!--                Not Typical                 -->
+<!-- ============================================ -->
+
+<!-- The three claims come from the video end cards. Joe confirms them in writing before launch. -->
+<section id="typical">
+	<div class="cs-container">
+		<div class="cs-content">
+			<h2 class="cs-title">More Than A Bunkie</h2>
+			<p class="cs-text">A premium Arcadia Micro Structures suite, finished like a home and built for your property.</p>
+			<p class="cs-text">
+				Built on site.
+				<br />
+				Built to Ontario Building Code requirements.
+				<br />
+				Designed to qualify for traditional financing.
+			</p>
+			<a href="/contact/" class="cs-button-solid" data-cta="more than a bunkie">Inquire Today</a>
+		</div>
+		<picture class="cs-picture">
+			<!--Mobile Image-->
+			<source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/suite-interior.jpg" | resize({ width: 800, height: 1000 }) | webp({ quality: 74 }) %}" type="image/webp">
+			<!--Tablet and Desktop Image-->
+			<source media="(min-width: 601px)" srcset="{% getUrl "/assets/images/suite-interior.jpg" | resize({ width: 1440, height: 1800 }) | webp({ quality: 74 }) %}" type="image/webp">
+			<img src="{% getUrl "/assets/images/suite-interior.jpg" | resize({ width: 1440, height: 1800 }) | jpeg %}" alt="Arcadia Micro Structures suite interior with a beamed ceiling, linear fireplace, king bed and soaker tub" width="720" height="900" loading="lazy" decoding="async">
+		</picture>
+	</div>
+</section>
+
+<!-- ============================================ -->
+<!--                  Process                   -->
+<!-- ============================================ -->
+
+<section id="how-it-works">
+	<div class="cs-container">
+		<h2 class="cs-title">How It Works</h2>
+		<picture class="cs-picture">
+			<!--Mobile Image-->
+			<source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/income4.jpg" | resize({ width: 800, height: 547 }) | webp({ quality: 74 }) %}" type="image/webp">
+			<!--Tablet and Desktop Image-->
+			<source media="(min-width: 601px)" srcset="{% getUrl "/assets/images/income4.jpg" | resize({ width: 2200, height: 1505 }) | webp({ quality: 74 }) %}" type="image/webp">
+			<img src="{% getUrl "/assets/images/income4.jpg" | resize({ width: 2200, height: 1505 }) | jpeg %}" alt="Muskoka chairs on the deck of a cedar Arcadia Micro Structures suite in the woods" width="1100" height="752" loading="lazy" decoding="async">
+		</picture>
+		<ol class="cs-ul">
+			<li class="cs-li">
+				<h3 class="cs-h3">Tell Us About Your Property</h3>
+				<p class="cs-item-text">Where it is, and whether you’re thinking guests, rental or both. The inquiry form takes about a minute.</p>
+			</li>
+			<li class="cs-li">
+				<h3 class="cs-h3">Have A Free Concept Conversation</h3>
+				<p class="cs-item-text">We talk through what would fit your property and how you’d use it, with no commitment.</p>
+			</li>
+			<li class="cs-li">
+				<h3 class="cs-h3">Settle The Design And Approvals</h3>
+				<p class="cs-item-text">The layout and finishes come together around your site and what your municipality allows.</p>
+			</li>
+			<li class="cs-li">
+				<h3 class="cs-h3">We Build It On Site</h3>
+				<p class="cs-item-text">Most projects are completed within a few months, depending on design, site and permits.</p>
+			</li>
+		</ol>
+		<a href="/contact/" class="cs-button-solid" data-cta="process">Inquire Today</a>
+	</div>
+</section>
+
+<!-- ============================================ -->
+<!--                    FAQ                     -->
+<!-- ============================================ -->
+
+<section id="faq-2294">
+	<div class="cs-container">
+		<div class="cs-faq-group">
+			<div class="cs-content">
+				<h2 class="cs-title">Common Questions</h2>
+			</div>
+			<picture class="cs-faq-picture">
+				<!--Mobile Image-->
+				<source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/suite-rental-door.jpg" | resize({ width: 800, height: 1000 }) | webp({ quality: 74 }) %}" type="image/webp">
+				<!--Tablet and Desktop Image-->
+				<source media="(min-width: 601px)" srcset="{% getUrl "/assets/images/suite-rental-door.jpg" | resize({ width: 1080, height: 1350 }) | webp({ quality: 74 }) %}" type="image/webp">
+				<img src="{% getUrl "/assets/images/suite-rental-door.jpg" | resize({ width: 1080, height: 1350 }) | jpeg %}" alt="Lit doorway and windows of a cedar Arcadia Micro Structures rental suite at night" width="540" height="675" loading="lazy" decoding="async">
+			</picture>
+			<ul class="cs-faq">
+				<li class="cs-faq-item">
+					<button class="cs-button">
+						<span class="cs-button-text">Can I rent it out?</span>
+					</button>
+					<p class="cs-item-p">
+						In many cases, yes. Arcadia Micro Structures suites can be designed for short-term rental use, subject to local zoning, municipal regulations, permits, and property-specific requirements. We recommend confirming local requirements before proceeding with any rental plans.
+					</p>
+				</li>
+				<li class="cs-faq-item">
+					<button class="cs-button">
+						<span class="cs-button-text">Can this be used as a guest house?</span>
+					</button>
+					<p class="cs-item-p">
+						Yes. Arcadia Micro Structures suites give family, friends, and overnight guests a comfortable, private space separate from the main home. Permits and requirements may vary by municipality and intended use.
+					</p>
+				</li>
+				<li class="cs-faq-item">
+					<button class="cs-button">
+						<span class="cs-button-text">Will one work on my property?</span>
+					</button>
+					<p class="cs-item-p">
+						Our suites work well on cottage, rural, and recreational properties and larger estate lots. The ideal fit depends on your available space, setbacks, servicing, and local regulations.
+					</p>
+				</li>
+				<li class="cs-faq-item">
+					<button class="cs-button">
+						<span class="cs-button-text">Can the designs be customized?</span>
+					</button>
+					<p class="cs-item-p">
+						Yes. Every property is different, so exterior finishes, layouts, features, and amenities can all be customized to suit your needs, preferences, and site conditions.
+					</p>
+				</li>
+				<li class="cs-faq-item">
+					<button class="cs-button">
+						<span class="cs-button-text">How long does the process take?</span>
+					</button>
+					<p class="cs-item-p">
+						Every project is unique, but most Arcadia Micro Structures suites can be completed within a few months from design and approvals to final construction. Timelines vary based on the design, site conditions, and permitting requirements.
+					</p>
+				</li>
+				<li class="cs-faq-item">
+					<button class="cs-button">
+						<span class="cs-button-text">Does it meet Ontario building code requirements?</span>
+					</button>
+					<p class="cs-item-p">
+						Yes. Arcadia Micro Structures suites are designed and constructed to comply with applicable Ontario Building Code requirements. Specific requirements may vary depending on the location, intended use, and municipal approval process for each project.
+					</p>
+				</li>
+			</ul>
+		</div>
+		<div class="cs-picture-group">
+		<picture class="cs-picture">
+			<!--Mobile Image-->
+			<source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/suite-at-night.jpg" | resize({ width: 800, height: 1000 }) | webp({ quality: 74 }) %}" type="image/webp">
+			<!--Tablet and Desktop Image-->
+			<source media="(min-width: 601px)" srcset="{% getUrl "/assets/images/suite-at-night.jpg" | resize({ width: 1000, height: 1250 }) | webp({ quality: 74 }) %}" type="image/webp">
+			<img src="{% getUrl "/assets/images/suite-at-night.jpg" | resize({ width: 1000, height: 1250 }) | jpeg %}" alt="White two-storey Arcadia Micro Structures suite with a balcony, lit up at night" width="500" height="625" loading="lazy" decoding="async">
+		</picture>
+			<div class="cs-answer">
+				<h3 class="cs-h3">Answer Not Here?</h3>
+				<p class="cs-text">Every property is unique. Tell us about yours and we'll walk you through it.</p>
+				<a href="/contact/" class="cs-button-solid" data-cta="faq">Inquire Today</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const faqItems = Array.from(document.querySelectorAll(".cs-faq-item"));
+	for (const item of faqItems) {
+		const onClick = () => {
+			item.classList.toggle("active");
+		};
+		item.addEventListener("click", onClick);
+	}
+</script>
+
+<!-- ============================================ -->
+<!--               Call To Action               -->
+<!-- ============================================ -->
+
+<section id="cta-2353">
+	<div class="cs-container">
+		<div class="cs-content">
+			<h2 class="cs-title">Put A Guest Or Rental Suite On Your Property</h2>
+			<p class="cs-text">Tell us about your cottage or rural property, and we’ll talk through the Arcadia Micro Structures suite that fits it: for family, for renters, or both. The concept conversation is free, with no commitment.</p>
+			<a href="/contact/" class="cs-button-solid" data-cta="closing">Inquire Today</a>
+			<p class="cs-note">Rental use subject to local approvals.</p>
+		</div>
+		<picture class="cs-picture">
+			<!--Mobile Image-->
+			<source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/suite-winter-cabin.jpg" | resize({ width: 800, height: 1000 }) | webp({ quality: 74 }) %}" type="image/webp">
+			<!--Tablet and Desktop Image-->
+			<source media="(min-width: 601px)" srcset="{% getUrl "/assets/images/suite-winter-cabin.jpg" | resize({ width: 1440, height: 1800 }) | webp({ quality: 74 }) %}" type="image/webp">
+			<img src="{% getUrl "/assets/images/suite-winter-cabin.jpg" | resize({ width: 1440, height: 1800 }) | jpeg %}" alt="Glass-fronted Arcadia Micro Structures suite glowing among snowy pines, with a fire pit on the deck" width="720" height="900" loading="lazy" decoding="async">
+		</picture>
+	</div>
+</section>
+
+{% endblock %}
