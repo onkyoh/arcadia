@@ -98,7 +98,7 @@ This is what makes tracking reliable. Ad blockers and iPhone privacy settings st
 ## 7. Campaign setup (when ads go live)
 
 - **Objective:** Leads → Conversion location: **Website** → Performance goal: **Maximize number of conversions** → Event: **Lead**.
-- **Special Ad Category:** Meta may classify these ads as **Housing**, or as **Financial products** if ads promote financing.
+- **Special Ad Category:** Meta may classify these ads as **Housing**, or as **Financial products** if ads promote financing. 
   - If so, targeting is restricted: no age, gender, or postal-code targeting, and a minimum location radius.
   - Check when creating the campaign. Getting this wrong can lead to ads being rejected or the account being restricted.
 - **UTM parameters** (Ad → Destination → URL parameters). Umami picks these up automatically, so the UTM report shows which campaign and ad brought each visitor:
@@ -125,5 +125,14 @@ When lead volume justifies it, send a second event back to Meta when a lead turn
 | Leads by campaign or ad | Umami UTM report, with Meta Ads Manager as a second view |
 | Leads Meta optimizes on | Meta Events Manager → `Lead` |
 | Contact page to lead drop-off | Umami: `/contact/` visitors vs `/thank-you/` visitors |
+| Landing page funnel | Umami Funnel report: `/guest-rental-suites/` → `/contact/` → `/thank-you/` |
+| Which ad and button produced a specific lead | Netlify Forms: `utm_content`, `landing_page` and `cta` on each submission |
 
 Meta's own count will usually differ from Netlify and Umami because of attribution windows and modeled conversions. Netlify is the source of truth for the actual number of leads.
+
+### Landing page tracking (`/guest-rental-suites/`)
+
+- Every button goes to `/contact/`, so the funnel is three page views and needs no custom Umami events.
+- `attribution.js` (sitewide) keeps the visit's UTMs, `fbclid`, landing page and last button clicked in `sessionStorage`. `meta-form.js` writes them to hidden fields on the contact form, so they show on each Netlify submission. It also ticks "Guest House" or "Airbnb / Income Suite" when the visitor came from that section's button.
+- `cta` values: `header`, `hero`, `guest suite`, `rental suite`, `gallery`, `more than a bunkie`, `process`, `faq`, `closing`.
+- The page is `noindex` and left out of the sitemap, so its traffic is ad traffic.
